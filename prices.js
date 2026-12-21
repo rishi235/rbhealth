@@ -39,16 +39,6 @@
         return e;
     }
 
-    function withUtm(url, campaign, content, term) {
-        var u = new URL(url, location.href);
-        u.searchParams.set('utm_source', 'clinic-prices');
-        u.searchParams.set('utm_medium', 'button');
-        u.searchParams.set('utm_campaign', campaign);
-        u.searchParams.set('utm_content', content);
-        u.searchParams.set('utm_term', term);
-        return u.toString();
-    }
-
     function message(p, via) {
         return ['I would like to book:', '', 'Service: ' + p.productName, 'Price: ' + p.retail, '',
             'Please contact me to confirm the booking.', '', 'My details:', '- Full Name:',
@@ -65,8 +55,7 @@
 
     function actions(p, cfg) {
         var wrap = el('div', 'tc-actions');
-        var book = cfg.booking + (cfg.booking.indexOf('?') < 0 ? '?' : '&') + 'service=' + encodeURIComponent(p.productName);
-        wrap.appendChild(link('tc-btn-book', withUtm(book, cfg.campaign, 'book', p.productName), 'Book now', 'Book ' + p.productName, true));
+        wrap.appendChild(link('tc-btn-book', cfg.booking, 'Book now', 'Book ' + p.productName, true));
         wrap.appendChild(link('tc-btn-wa', 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message(p, 'whatsapp')), 'WhatsApp', 'WhatsApp about ' + p.productName, true));
         wrap.appendChild(link('tc-btn-email', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Service Booking Request - ' + p.productName) + '&body=' + encodeURIComponent(message(p, 'email')), 'Email', 'Email about ' + p.productName, cfg.inFrame));
         return wrap;
