@@ -57,7 +57,7 @@ if(!demo&&r.querySelector('[data-p]'))fetch('https://rishi235.github.io/rbhealth
 all('.find input').forEach(function(i){var scope=r.querySelector(i.getAttribute('data-in')),no=r.querySelector('.none');i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),c=0;all('[data-f]',scope).forEach(function(x){var ok=x.getAttribute('data-f').indexOf(q)>-1;x.hidden=!ok;if(ok)c++;});all('.grpx',scope).forEach(function(g){g.hidden=!all('[data-f]',g).some(function(x){return !x.hidden;});});no.hidden=c>0;});});
 /* forms */
 all('form[data-form]').forEach(function(f){
- var box=f.closest('.cb'),er=f.querySelector('.err'),post=r.querySelector('iframe[name="'+f.target+'"]'),sent=false,el=f.elements,kind=f.getAttribute('data-form'),mode=box.querySelector('.mode');
+ var box=f.closest('.cb'),er=f.querySelector('.err'),sent=false,el=f.elements,kind=f.getAttribute('data-form'),mode=box.querySelector('.mode');
  if(el.website_url)el.website_url.value=location.href;
  var base=el.source.value,call=false;
  function v(x){return (x.value||'').trim();}
@@ -71,8 +71,10 @@ all('form[data-form]').forEach(function(f){
  f.addEventListener('submit',function(e){if(el.company.value||!chk()){e.preventDefault();return;}
   if(el.pack){el.message.value=lines().filter(function(x){return !/^(First name|Last name|Mobile|Email):/.test(x);}).join('\n');}
   if(el.pretty)el.pretty.value=lines().join('\n');
-  if(demo){e.preventDefault();finish();return;}sent=true;});
+  e.preventDefault();if(demo){finish();return;}if(sent)return;sent=true;
+  var btn=f.querySelector('[type=submit]'),was=btn.textContent;btn.textContent='Sending...';er.hidden=true;
+  function no(){sent=false;btn.textContent=was;er.innerHTML='Sorry, that did not send. Please call us on <a href="tel:'+S.telh+'">'+S.tel+'</a> or use Send by WhatsApp.';er.hidden=false;track('form_failed');}
+  fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f))}).then(function(x){return x.json();}).then(function(j){if(j&&j.ok===true&&j.mailOK!==false){btn.textContent=was;sent=false;finish();}else no();}).catch(no);});
  var wa=f.querySelector('.viawa');if(wa)wa.addEventListener('click',function(e){e.preventDefault();if(!chk())return;if(demo){er.textContent='Preview: on the real site this opens WhatsApp with your details filled in.';er.hidden=false;return;}var L=[call?'Call back request':f.getAttribute('data-wa'),'','Pharmacy: '+S.name].concat(lines(),['','Page: '+location.href]);track('whatsapp_tap');window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');});
- if(post)post.addEventListener('load',function(){if(sent){sent=false;finish();}});
 });
 })();
