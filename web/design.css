@@ -203,6 +203,9 @@ html.rbhd .rbh-cc-foot{display:none!important}
 #rbhn#rbhn#rbhn .own [aria-invalid=true]{border-color:#b3261e}#rbhn#rbhn#rbhn .own .err{color:#b3261e!important;font-weight:600}
 #rbhn#rbhn#rbhn .own .go{min-height:56px;border-radius:28px;background:#1a6fd1;color:#fff;font-size:18px;font-weight:600}#rbhn#rbhn#rbhn .own .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0}#rbhn#rbhn#rbhn .own .s3{display:grid;gap:12px;justify-items:start}#rbhn#rbhn#rbhn .own .s3[hidden]{display:none}#rbhn#rbhn#rbhn .own .sum{font-size:20px!important;font-weight:600;color:#0b2a5b!important}
 
+#rbhn#rbhn#rbhn p.kick{display:block;color:#0b2a5b!important;font-weight:600!important;font-size:clamp(16px,1.6vw,20px)!important;line-height:1.35!important;letter-spacing:-.01em!important;margin:0 0 10px!important}
+#rbhn#rbhn#rbhn h1.lng{font-size:clamp(32px,4vw,48px)!important;line-height:1.08!important}
+#rbhn#rbhn#rbhn .g+.w>.note:first-child{margin-top:20px!important}
 #rbhn#rbhn#rbhn .own .ow{display:flex;flex-direction:column;gap:14px;margin-top:4px}
 #rbhn#rbhn#rbhn .own .s0 .osel{width:100%;min-height:52px;padding:10px 14px;border:2px solid #6b7a8c;border-radius:12px;background:#fff;color:#16202c;font-size:17px;margin:0;height:auto}
 #rbhn#rbhn#rbhn .own .s0+.s1{margin-top:0}
