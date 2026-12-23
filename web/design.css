@@ -211,6 +211,8 @@ html.rbhd .rbh-cc-foot{display:none!important}
 #rbhn#rbhn#rbhn .own .dw .more{align-self:flex-start;text-align:left}
 #rbhn#rbhn#rbhn .own .pick .half{grid-column:auto}
 #rbhn#rbhn#rbhn .own .pick button{padding-left:12px;padding-right:12px}
+#rbhn#rbhn#rbhn .own .s0 .pick button[aria-pressed=true]{background:#0b2a5b;color:#fff}
+#rbhn#rbhn#rbhn .own .s0 .pick button[aria-pressed=true] small{color:#fff}
 #rbhn#rbhn#rbhn .own .pop{display:grid;gap:10px}
 #rbhn#rbhn#rbhn .own .pop[hidden]{display:none}
 #rbhn#rbhn#rbhn .own .pop h3{font-size:18px!important;margin:0!important}
