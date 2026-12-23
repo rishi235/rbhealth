@@ -12,7 +12,7 @@
     var SCRIPT = document.currentScript;
     var BASE = SCRIPT ? SCRIPT.src.replace(/[^\/]*$/, '') : 'https://rishi235.github.io/rbhealth/';
     var DATA_URL = BASE + 'prices.json';
-    var WHATSAPP = '4417521775631';
+    var WHATSAPP = '447521775631';
     var EMAIL = 'helpdesk@rbhealth.co.uk';
 
     var CSS = '' +
