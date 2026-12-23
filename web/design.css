@@ -228,6 +228,7 @@ html:has(#rbhn) #wsite-content:not(:has(#rbhn)),html:has(#rbhn) .banner-wrap:not
 .wsite-header-section:has(#rbhn),.wsite-header-section:has(#rbhn) .wsite-section-wrap,.banner-wrap:has(#rbhn),.banner-wrap .container:has(#rbhn),.banner-wrap .banner:has(#rbhn),.wsite-header-section .wsite-section-content:has(#rbhn),.wsite-header-elements:has(#rbhn){display:block!important;height:auto!important;min-height:0!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important;background:#fff!important;text-align:left!important;position:static!important;transform:none!important}
 @media(min-width:1000px){
 #rbhn#rbhn#rbhn .book:not(.own) .wid{max-height:760px;overflow:auto}}
+#rbhn a[href*="leave-a-review"]{display:none!important}
 @media(max-width:359px){
 #rbhn#rbhn#rbhn .own .tl button{font-size:15px;padding:8px 2px}}
 #rbhn#rbhn#rbhn .two{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
