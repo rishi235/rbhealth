@@ -60,7 +60,7 @@ function cal(box,key){ready(function(){var w=W[key];if(box.getAttribute('data-w'
 if(S.own)all('.book').forEach(function(b){var c=b.querySelector('[data-cal]'),A=b.querySelector('.ask'),k=A?'pharmacyFirst':c&&c.getAttribute('data-cal'),O=c&&S.own[c.getAttribute('data-svc')]||S.own[k];if(!O)return;
  var w=D.createElement('div'),at=A||b.querySelector('.tog')||c;w.className='ow';b.insertBefore(w,at);if(A){b.insertBefore(A.querySelector('h2'),w);b.insertBefore(A.querySelector('p'),w);b.setAttribute('data-more','<a class="oth half" href="tel:'+S.telh+'">Not sure<small>Call us and we will help</small></a><a class="oth" href="#other">Something else<small>We can still help. See how</small></a>');}
  if(!b.querySelector('h2')){var hh=D.createElement('h2');hh.textContent=k==='weightLoss'?'Book your free consultation':'Book online';b.insertBefore(hh,w);}
- all('.ask,.got,.tog,.wid',b).forEach(function(x){x.remove();});b.classList.add('own');b.setAttribute('data-back',k);b.setAttribute('data-own',JSON.stringify(O));});
+ all('.ask,.got,.tog,.wid',b).forEach(function(x){x.remove();});b.classList.add('own');b.setAttribute('data-back',k);b.setAttribute('data-svc',c&&c.getAttribute('data-svc')||'');b.setAttribute('data-own',JSON.stringify(O));});
 all('[data-cal]').forEach(function(b){if(!b.hidden)cal(b,b.getAttribute('data-cal'));});
 all('.tog').forEach(function(t){var b=all('button',t),w=all('.wid',t.parentNode);b.forEach(function(x,i){x.addEventListener('click',function(){b.forEach(function(y,j){y.setAttribute('aria-pressed',i===j);w[j].hidden=i!==j;});cal(w[i],w[i].getAttribute('data-cal'));});});});
 /* our own booking form: reads real times, books through our go-between, which fixes the store and checks the service */
@@ -72,8 +72,8 @@ function ymd(x){return x.toISOString().slice(0,10);}
 function mstart(i){var n=new Date();return ymd(new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+i,1)));}
 function mname(i){var x=new Date(mstart(i)+'T12:00:00Z');return ML[x.getUTCMonth()]+' '+x.getUTCFullYear();}
 var AR=function(l){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(l?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"></path></svg>';};
-all('[data-own]').forEach(function(o){
- var O=JSON.parse(o.getAttribute('data-own')),cur=O.length===1?O[0]:null,T={},day='',tm='',nd=8,mo='',mi=0,busy=false,ticket=0,H=o.querySelector('.ow'),call='<a href="tel:'+S.telh+'">'+S.tel+'</a>',code=window.RBH_TEST||'';
+function run(o,Z){
+ var O=JSON.parse(o.getAttribute('data-own')),cur=O.length===1?O[0]:null,T={},day='',tm='',nd=8,mo='',mi=0,busy=false,ticket=0,H=o.querySelector('.ow'),call='<a href="tel:'+Z.telh+'">'+Z.tel+'</a>',code=window.RBH_TEST||'';
  var grp=O[0].w!==undefined,many=O.length>8&&!grp,two=O.length===2,x0='';
  if(O.length>1){
   if(grp)x0='<div class="tog" role="group" aria-label="Where"><button type="button" data-w="0" aria-pressed="true">In store</button><button type="button" data-w="1" aria-pressed="false">By video</button></div>'+[0,1].map(function(w){return '<div class="pick" data-g="'+w+'"'+(w?' hidden':'')+'>'+O.map(function(p,i){return p.w!==w?'':'<button type="button" data-i="'+i+'">'+p.n+'<small>'+p.s+'</small></button>';}).join('')+'</div>';}).join('')+'<p class="note">Not sure which? Choose the closest. The prescriber decides with you what is suitable, and you only pay if you go ahead.</p>';
@@ -96,7 +96,7 @@ all('[data-own]').forEach(function(o){
  /* one read: about a month of days, starting from a date (or from now) */
  function read(p,from){
   if(demo)return new Promise(function(ok){var t={},d0=from?new Date(from+'T12:00:00Z'):new Date(Date.now()+864e5);for(var i=0;i<31;i++){var dd=new Date(d0.getTime()+i*864e5);if(dd.getUTCDay()%6)t[ymd(dd)]=['0920','1000','1040','1120','1400','1440','1520','1600'];}ok(t);});
-  return fetch(API+'/times?s='+encodeURIComponent(p.k)+(from?'&from='+from:'')+(code?'&code='+code:'')).then(function(x){return x.json();}).then(function(j){if(!j.ok||j.store!==S.id)throw 0;var t={};Object.keys(j.days).sort().forEach(function(d){if(from&&d<from)return;var a=j.days[d],b=a.filter(function(x){return +x.slice(2)%20===0;});if(!b.length)b=a.slice(0,6);if(b.length)t[d]=b;});return t;});}
+  return fetch(API+'/times?s='+encodeURIComponent(p.k)+(from?'&from='+from:'')+(S.shops?'&store='+Z.id:'')+(code?'&code='+code:'')).then(function(x){return x.json();}).then(function(j){if(!j.ok||j.store!==Z.id)throw 0;var t={};Object.keys(j.days).sort().forEach(function(d){if(from&&d<from)return;var a=j.days[d],b=a.filter(function(x){return +x.slice(2)%20===0;});if(!b.length)b=a.slice(0,6);if(b.length)t[d]=b;});return t;});}
  function after(from){return ymd(new Date((from?Date.parse(from+'T12:00:00Z'):Date.now())+30*864e5));}
  function load(){var p=cur,key=tk(),from=mo,my=++ticket;if(T[key]){days();return;}say('Finding free times.');
   read(p,from).then(function(t){if(from){for(var d in t)if(d.slice(0,7)!==from.slice(0,7))delete t[d];}T[key]={d:t,next:after(from),end:!!from};if(my===ticket)days();}).catch(function(){if(my!==ticket)return;track('booking_fallback');
@@ -128,20 +128,24 @@ all('[data-own]').forEach(function(o){
  q('.wh .chg').addEventListener('click',function(){step(0);});q('.s2 .chg').addEventListener('click',function(){err('');step(1);});
  function chk(){var bad=[],put=function(n,m){bad.push([F.elements[n],m]);};['fn','ln','mb','em','db'].forEach(function(n){F.elements[n].removeAttribute('aria-invalid');});
   if(!val('fn'))put('fn','Please enter a first name.');if(!val('ln'))put('ln','Please enter a last name.');if(!/^(\+44|0)7\d{9}$/.test(val('mb').replace(/[\s()-]/g,'')))put('mb','Please enter a UK mobile number, starting 07.');if((cur.v&&!val('em'))||(val('em')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('em'))))put('em','Please check your email address.');
-  if(cur.v){var m=/^(\d{1,2})[\/. -](\d{1,2})[\/. -](\d{4})$/.exec(val('db')),x=m&&new Date(Date.UTC(+m[3],m[2]-1,+m[1])),n=new Date();if(!m||x.getUTCDate()!==+m[1]||x.getUTCMonth()!==m[2]-1||+m[3]<1900||x>n)put('db','Please enter your date of birth, for example 05/11/1980.');else if(new Date(Date.UTC(+m[3]+18,m[2]-1,+m[1]))>n)put('db','This service is for adults aged 18 and over. Please call us on '+S.tel+' and we will help.');}
+  if(cur.v){var m=/^(\d{1,2})[\/. -](\d{1,2})[\/. -](\d{4})$/.exec(val('db')),x=m&&new Date(Date.UTC(+m[3],m[2]-1,+m[1])),n=new Date();if(!m||x.getUTCDate()!==+m[1]||x.getUTCMonth()!==m[2]-1||+m[3]<1900||x>n)put('db','Please enter your date of birth, for example 05/11/1980.');else if(new Date(Date.UTC(+m[3]+18,m[2]-1,+m[1]))>n)put('db','This service is for adults aged 18 and over. Please call us on '+Z.tel+' and we will help.');}
   bad.forEach(function(b){b[0].setAttribute('aria-invalid','true');});err(bad.length?(bad.length>1?'Please check the boxes marked in red. '+bad[0][1]:bad[0][1]):'');if(bad.length)bad[0][0].focus();return !bad.length;}
  F.addEventListener('submit',function(e){e.preventDefault();if(busy||!chk())return;var gb=q('.go'),p=cur;
-  function done(){q('.sum').textContent=full(p)+', '+when()+'.';q('.how').textContent=p.v?'Your video link will be sent to you before the appointment.':'Come to '+S.name+', '+S.addr+'.';q('.how').textContent+=val('em')?' We have emailed your confirmation.':'';F.reset();step(3);track('booking_created');}
+  function done(){q('.sum').textContent=full(p)+', '+when()+'.';q('.how').textContent=p.v?'Your video link will be sent to you before the appointment.':'Come to '+Z.name+', '+Z.addr+'.';q('.how').textContent+=val('em')?' We have emailed your confirmation.':'';F.reset();step(3);track('booking_created');}
   if(demo){done();return;}
   busy=true;gb.textContent='Booking';gb.setAttribute('aria-disabled','true');
-  fetch(API+'/book'+(code?'?code='+code:''),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({store:S.id,s:p.k,d:day,t:tm,fn:val('fn'),ln:val('ln'),mb:val('mb').replace(/[\s()-]/g,''),em:val('em'),db:p.v?val('db'):'',company:val('company')})}).then(function(x){return x.json();}).then(function(j){
-   if(j.ok===true&&j.s===p.k&&j.store===S.id)done();
+  fetch(API+'/book'+(S.shops?'?store='+Z.id+(code?'&code='+code:''):code?'?code='+code:''),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({store:Z.id,s:p.k,d:day,t:tm,fn:val('fn'),ln:val('ln'),mb:val('mb').replace(/[\s()-]/g,''),em:val('em'),db:p.v?val('db'):'',company:val('company')})}).then(function(x){return x.json();}).then(function(j){
+   if(j.ok===true&&j.s===p.k&&j.store===Z.id)done();
    else if(j.why==='gone'){var tt=cT();tt[day]=tt[day].filter(function(x){return x!==tm;});if(!tt[day].length)delete tt[day];step(1);days();var hi=q('.s1 .hint');hi.hidden=false;hi.textContent='Sorry, that time has just gone. Please pick another.';}
    else err(j.why==='details'?'Please check your details and try again.':j.why==='busy'?'Too many tries. Please wait a minute, then try again.':'We could not confirm that booking. Please call '+call+' and we will sort it out.');
   }).catch(function(){err('We did not get an answer, so we cannot be sure it was booked. Please call '+call+' before trying again.');}).then(function(){busy=false;gb.textContent='Book this time';gb.removeAttribute('aria-disabled');});});
  F.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid');if(!q('.s2 [aria-invalid]'))err('');});
  if(cur)choose(cur,true);else if(O[0].d)choose(O[0],true);
-});
+}
+all('[data-own]').forEach(function(o){if(!S.shops){run(o,S);return;}
+ /* two pharmacies share this page: nothing can be booked until one is chosen */
+ var H=o.querySelector('.ow'),q=D.createElement('div');q.className='shopq';q.innerHTML='<h3>Which pharmacy?</h3><div class="tog" role="group" aria-label="Which pharmacy?">'+S.shops.map(function(z,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+z.label+'</button>';}).join('')+'</div>';o.insertBefore(q,H);H.hidden=true;
+ [].forEach.call(q.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var z=S.shops[+b.getAttribute('data-i')];[].forEach.call(q.querySelectorAll('button'),function(y){y.setAttribute('aria-pressed',y===b);});W=z.cal;o.setAttribute('data-own',JSON.stringify(z.own[o.getAttribute('data-svc')]||z.own[o.getAttribute('data-back')]));H.hidden=false;run(o,z);});});});
 /* pick a condition, then see its calendar */
 var A=r.querySelector('.ask'),G=r.querySelector('.got'),bk=r.querySelector('#book');
 if(A&&G){all('.pick button',A).forEach(function(x){x.addEventListener('click',function(){var k=x.getAttribute('data-k'),every=k==='pharmacyFirst';G.querySelector('h2').textContent=every?'All seven conditions':x.firstChild.nodeValue;G.querySelector('.hint').textContent=every?'Choose the closest match. If you are unsure, call us and we will help.':x.lastChild.textContent+'. Press Select, then choose a day and time.';A.hidden=true;G.hidden=false;G.querySelector('h2').focus({preventScroll:true});if(bk.getBoundingClientRect().top<0)bk.scrollIntoView({block:'start'});cal(G.querySelector('.wid'),W[k]?k:'pharmacyFirst');});});
@@ -155,11 +159,14 @@ r.addEventListener('click',function(e){var x=e.target.closest?e.target.closest('
  if(h.length>1&&h.charAt(0)==='#'){var t=D.getElementById(h.slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}}
  if(h.indexOf('https://wa.me/')===0)track('whatsapp_tap');else if(x.classList.contains('bookb')||x.classList.contains('bk'))track('book_tap');});
 /* Get directions: always offer Google Maps, Apple Maps and Waze. Without this, the link still opens Google Maps */
-var DL=all('.rf details li a'),DG,DB;
-if(DL.length&&window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal){DG=D.createElement('dialog');DG.className='dirs';DG.setAttribute('aria-labelledby','dirsh');DG.innerHTML='<h2 id="dirsh">Get directions</h2><p>Open in:</p><div class="dl"></div><button type="button">Close</button>';
- DL.forEach(function(x){var y=D.createElement('a');y.className='pill';y.href=x.href;y.target='_blank';y.rel='noopener';y.textContent=x.textContent;y.addEventListener('click',function(){DG.close();});DG.querySelector('.dl').appendChild(y);});
- r.appendChild(DG);DG.querySelector('button').addEventListener('click',function(){DG.close();});DG.addEventListener('click',function(e){if(e.target===DG)DG.close();});DG.addEventListener('close',function(){if(DB)DB.focus({preventScroll:true});});
- all('a').forEach(function(x){if(x.textContent.trim()==='Get directions'){x.setAttribute('aria-haspopup','dialog');x.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();DB=x;DG.showModal();});}});}
+var DG,DB;
+function dlg(h,p,L){if(!DG){DG=D.createElement('dialog');DG.className='dirs';DG.setAttribute('aria-labelledby','dirsh');DG.innerHTML='<h2 id="dirsh"></h2><p></p><div class="dl"></div><button type="button">Close</button>';(ft||r).appendChild(DG);DG.querySelector('button').addEventListener('click',function(){DG.close();});DG.addEventListener('click',function(e){if(e.target===DG)DG.close();});DG.addEventListener('close',function(){if(DB)DB.focus({preventScroll:true});});}
+ DG.querySelector('h2').textContent=h;DG.querySelector('p').textContent=p;var d=DG.querySelector('.dl');d.innerHTML='';L.forEach(function(x){var y=D.createElement('a');y.className='pill';y.href=x[1];if(/^http/.test(x[1])&&x[2]){y.target='_blank';y.rel='noopener';}y.textContent=x[0];y.addEventListener('click',function(){DG.close();});d.appendChild(y);});DG.showModal();}
+function pop(x,f){x.setAttribute('aria-haspopup','dialog');x.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();DB=x;f();});}
+if(window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal){
+ all('a').concat(ft?all('a',ft):[]).forEach(function(x){if(x.textContent.trim()!=='Get directions')return;var id=x.getAttribute('data-dir'),L=[].slice.call((ft||r).querySelectorAll(id?'details[data-dirs="'+id+'"] li a':'.rf details li a'));if(L.length)pop(x,function(){dlg('Get directions','Open in:',L.map(function(y){return [y.textContent,y.href,1];}));});});
+ if(S.shops){all('[data-call]').forEach(function(x){pop(x,function(){dlg('Call us','Which pharmacy?',S.shops.map(function(z){return [z.label+' '+z.tel,'tel:'+z.telh];}));});});
+  var LK=S.shops[0].links;all('a').forEach(function(x){if(x.closest('nav,[data-fixed]'))return;var p=x.pathname;Object.keys(LK).forEach(function(k){if(LK[k]===p&&x.host===location.host)pop(x,function(){dlg('Which pharmacy?','',S.shops.map(function(z){return [z.label,z.links[k]+x.hash];}));});});});}}
 /* prices: one list. Change the price sheet and every page follows */
 if(!demo&&r.querySelector('[data-p]'))fetch('https://rbh-website-files.rishi-fda.workers.dev/prices.json').then(function(x){return x.json();}).then(function(j){var P={};Object.keys(j.categorized||{}).forEach(function(c){j.categorized[c].forEach(function(x){var v=String(x.retail).replace(/\.00$/,'');(P[x.productName]=P[x.productName]||[]).push(v);});});all('[data-p]').forEach(function(x){var L=P[x.getAttribute('data-p')]||[],n=x.getAttribute('data-n'),v=n===null?L[0]:L.length>1?L[+n]:'';if(/^£\d/.test(v||''))x.textContent=v;});}).catch(function(){});
 /* price list: Book now, WhatsApp and Email beside every item, with the item and price already filled in */
@@ -194,11 +201,12 @@ all('form[data-form]').forEach(function(f){
  function finish(){f.hidden=true;box.querySelector('.done').hidden=false;track(kind==='callback'||call?'callback_request':kind+'_request');}
  if(mode)mode.addEventListener('click',function(){call=!call;var d=el.dob.closest('label');d.hidden=call;el.mobile.required=call;el.mobile.closest('label').firstChild.nodeValue=call?'Mobile':'Mobile (optional)';el.source.value=call?'Callback request - '+base:base;box.querySelector('h2').textContent=call?'We will call you':box.getAttribute('data-h');f.querySelector('[type=submit]').textContent=call?'Ask us to call':f.getAttribute('data-b');mode.textContent=call?'Go back to the switch form':'Rather we called you?';er.hidden=true;});
  f.addEventListener('submit',function(e){if(el.company.value||!chk()){e.preventDefault();return;}
+  var Z=S;if(el.shop){Z=S.shops.filter(function(z){return z.name===el.shop.value;})[0]||S;el.source.value=(call?'Callback request - ':'')+base.split(S.name).join(el.shop.value);}
   if(el.pack){el.message.value=lines().filter(function(x){return !/^(First name|Last name|Mobile|Phone|Email):/.test(x);}).join('\n');}
   if(el.pretty)el.pretty.value=lines().join('\n');
   e.preventDefault();if(demo){finish();return;}if(sent)return;sent=true;
   var btn=f.querySelector('[type=submit]'),was=btn.textContent;btn.textContent='Sending...';er.hidden=true;
-  function no(){sent=false;btn.textContent=was;er.innerHTML='Sorry, that did not send. Please call us on <a href="tel:'+S.telh+'">'+S.tel+'</a> or use Send by WhatsApp.';er.hidden=false;track('form_failed');}
+  function no(){sent=false;btn.textContent=was;er.innerHTML='Sorry, that did not send. Please call us on <a href="tel:'+Z.telh+'">'+Z.tel+'</a> or use Send by WhatsApp.';er.hidden=false;track('form_failed');}
   fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f))}).then(function(x){return x.json();}).then(function(j){if(j&&j.ok===true&&j.mailOK!==false){btn.textContent=was;sent=false;finish();}else no();}).catch(no);});
  var wa=f.querySelector('.viawa');if(wa&&!wa.querySelector('svg'))wa.innerHTML=WG+'<span>'+wa.textContent+'</span>';if(wa)wa.addEventListener('click',function(e){e.preventDefault();if(!chk())return;if(demo){er.textContent='Preview: on the real site this opens WhatsApp with your details filled in.';er.hidden=false;return;}var L=[call?'Call back request':f.getAttribute('data-wa'),'','Pharmacy: '+S.name].concat(lines(),['','Page: '+location.href]);track('whatsapp_tap');window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');});
 });
