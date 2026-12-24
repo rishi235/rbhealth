@@ -193,7 +193,7 @@ all('form[data-form]').forEach(function(f){
  function finish(){f.hidden=true;box.querySelector('.done').hidden=false;track(kind==='callback'||call?'callback_request':kind+'_request');}
  if(mode)mode.addEventListener('click',function(){call=!call;var d=el.dob.closest('label');d.hidden=call;el.mobile.required=call;el.mobile.closest('label').firstChild.nodeValue=call?'Mobile':'Mobile (optional)';el.source.value=call?'Callback request - '+base:base;box.querySelector('h2').textContent=call?'We will call you':box.getAttribute('data-h');f.querySelector('[type=submit]').textContent=call?'Ask us to call':f.getAttribute('data-b');mode.textContent=call?'Go back to the switch form':'Rather we called you?';er.hidden=true;});
  f.addEventListener('submit',function(e){if(el.company.value||!chk()){e.preventDefault();return;}
-  if(el.pack){el.message.value=lines().filter(function(x){return !/^(First name|Last name|Mobile|Email):/.test(x);}).join('\n');}
+  if(el.pack){el.message.value=lines().filter(function(x){return !/^(First name|Last name|Mobile|Phone|Email):/.test(x);}).join('\n');}
   if(el.pretty)el.pretty.value=lines().join('\n');
   e.preventDefault();if(demo){finish();return;}if(sent)return;sent=true;
   var btn=f.querySelector('[type=submit]'),was=btn.textContent;btn.textContent='Sending...';er.hidden=true;
