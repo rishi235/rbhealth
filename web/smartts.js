@@ -11,7 +11,7 @@ var demo=!!S.demo,path=location.pathname;
 var T=r.querySelector('[data-top]'),E=(ft||r).querySelector('[data-end]');
 var bookHref=r.querySelector('#book')?'#book':S.book;
 T.innerHTML=S.top.replace(/@@BK@@/g,bookHref);E.innerHTML=S.end;
-if(frame){var bp=D.querySelectorAll('.blog-post'),ls=bp.length>1||!/^\/blog\/[^\/]+$/.test(path),hh=D.createElement('div');hh.className='w rbhh';hh.innerHTML=ls?'<div class="in"><h1>Health advice</h1><p>From the team at '+S.name+'.</p></div>':'<a class="back" href="/blog">All health advice</a>';r.appendChild(hh);if(ls)D.documentElement.classList.add('rbhl');
+if(frame&&/^\/blog(\/|$|\.html)/.test(path)){var bp=D.querySelectorAll('.blog-post'),ls=bp.length>1||!/^\/blog\/[^\/]+$/.test(path),hh=D.createElement('div');hh.className='w rbhh';hh.innerHTML=ls?'<div class="in"><h1>Health advice</h1><p>From the team at '+S.name+'.</p></div>':'<a class="back" href="/blog">All health advice</a>';r.appendChild(hh);if(ls)D.documentElement.classList.add('rbhl');
  function dt(z){[].forEach.call(z.querySelectorAll('.blog-date .date-text'),function(d){var q=/^\s*(\d+)\/(\d+)\/(\d{4})\s*$/.exec(d.textContent);if(q)d.textContent=+q[2]+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][q[1]-1]+' '+q[3];});}dt(D);
  function rd(b){var t=b.querySelector('.blog-title a');if(!t)return;var l=D.createElement('a');l.className='rbhread';l.href=t.href;l.textContent='Read this article';l.setAttribute('aria-label','Read this article: '+t.textContent.trim());b.appendChild(l);}
  if(ls)[].forEach.call(bp,rd);
