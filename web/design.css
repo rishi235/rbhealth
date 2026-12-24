@@ -408,6 +408,8 @@ html.rbhb .content-wrap{padding-top:16px!important}
 html.rbhb #wsite-content .blog-content,html.rbhb #wsite-content .blog-content *{text-align:left!important}html.rbhb:not(.rbhl) .blog-content :is(ul,ol){margin:8px 0 14px!important;padding:0 0 0 22px!important}html.rbhb:not(.rbhl) .blog-content li{margin:4px 0!important;padding:0!important}
 html.rbhb .blog-page-nav-previous a,html.rbhb .blog-page-nav-next a{color:#1559a8!important;font:600 16px/1.3 Poppins,Arial,sans-serif!important;display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:760px){html.rbhl #wsite-content{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.rbhl .blog-post[hidden]{display:none!important}
+#rbhn#rbhn#rbhn .rbhf{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}#rbhn#rbhn#rbhn .rbhf button{min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid #0b2a5b;background:#fff;color:#0b2a5b;font:600 16px/1.2 Poppins,Arial,sans-serif}#rbhn#rbhn#rbhn .rbhf button[aria-pressed=true]{background:#0b2a5b;color:#fff}
 @media (min-width:1000px){html.rbhb:not(.rbhl) #blogTable>tbody>tr{grid-template-columns:minmax(0,1fr) 270px;align-items:start}}
 /* old pieces still on a page are hidden while ours is there */
 #wsite-content .wsite-section-wrap:not(:has(#rbhn)):is(#wsite-content:has(#rbhn) *),#wsite-content .wsite-section-elements:has(#rbhn)>*:not(:has(#rbhn)){display:none!important}#wsite-content .wsite-section:has(#rbhn){background:#fff!important;padding:0!important;height:auto!important;min-height:0!important}#wsite-content .wsite-section-content:has(#rbhn){padding:0!important}

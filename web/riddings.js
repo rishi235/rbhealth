@@ -12,8 +12,23 @@ var T=r.querySelector('[data-top]'),E=(ft||r).querySelector('[data-end]');
 var bookHref=r.querySelector('#book')?'#book':S.book;
 T.innerHTML=S.top.replace(/@@BK@@/g,bookHref);E.innerHTML=S.end;
 if(frame){var bp=D.querySelectorAll('.blog-post'),ls=bp.length>1||!/^\/blog\/[^\/]+$/.test(path),hh=D.createElement('div');hh.className='w rbhh';hh.innerHTML=ls?'<div class="in"><h1>Health advice</h1><p>From the team at '+S.name+'.</p></div>':'<a class="back" href="/blog">All health advice</a>';r.appendChild(hh);if(ls)D.documentElement.classList.add('rbhl');
- [].forEach.call(D.querySelectorAll('.blog-date .date-text'),function(d){var q=/^\s*(\d+)\/(\d+)\/(\d{4})\s*$/.exec(d.textContent);if(q)d.textContent=+q[2]+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][q[1]-1]+' '+q[3];});
- if(ls)[].forEach.call(bp,function(b){var t=b.querySelector('.blog-title a');if(!t)return;var l=D.createElement('a');l.className='rbhread';l.href=t.href;l.textContent='Read this article';l.setAttribute('aria-label','Read this article: '+t.textContent.trim());b.appendChild(l);});}
+ function dt(z){[].forEach.call(z.querySelectorAll('.blog-date .date-text'),function(d){var q=/^\s*(\d+)\/(\d+)\/(\d{4})\s*$/.exec(d.textContent);if(q)d.textContent=+q[2]+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][q[1]-1]+' '+q[3];});}dt(D);
+ function rd(b){var t=b.querySelector('.blog-title a');if(!t)return;var l=D.createElement('a');l.className='rbhread';l.href=t.href;l.textContent='Read this article';l.setAttribute('aria-label','Read this article: '+t.textContent.trim());b.appendChild(l);}
+ if(ls)[].forEach.call(bp,rd);
+ /* health advice list: bring in the older pages, then topic buttons. The topic comes from the title, so new posts sort themselves */
+ if(/^\/blog\/?$/.test(path)&&bp.length&&window.DOMParser)(function(){
+  var TP=[['Weight loss',/weight loss|slimming|\breta\b|lighter|calorie/i],['Colds and infections',/\bcolds?\b|\bflu\b|sinusitis|sore throat|earache|shingles|\buti\b|impetigo|insect bite|infection/i],['Travel',/travel|skiing|holiday|malaria|abroad|airport/i],['Healthy living',/./]],all1=[].slice.call(bp),pn=1;
+  function tp(b){var x=((b.querySelector('.blog-title')||{}).textContent||'').replace(/riddings pharmacy.*$/i,'')||'';for(var i=0;i<TP.length;i++)if(TP[i][1].test(x))return TP[i][0];return TP[3][0];}
+  function old(){return D.querySelector('#wsite-content a[href*="/blog/previous/"]');}
+  function show(){var h=D.createElement('div');h.className='w rbhf';h.setAttribute('role','group');h.setAttribute('aria-label','Choose a topic');var n={};all1.forEach(function(b){var k=tp(b);b.setAttribute('data-t',k);n[k]=1+(n[k]||0);});
+   var L=['All'].concat(TP.map(function(x){return x[0];}).filter(function(k){return n[k];}));if(L.length<3)return;
+   L.forEach(function(k,i){var x=D.createElement('button');x.type='button';x.textContent=k;x.setAttribute('aria-pressed',i===0);x.addEventListener('click',function(){[].forEach.call(h.children,function(y){y.setAttribute('aria-pressed',y===x);});all1.forEach(function(b){b.hidden=!!i&&b.getAttribute('data-t')!==k;});});h.appendChild(x);});r.appendChild(h);}
+  function next(){var l=old();if(!l||pn>9){if(l&&pn<=9){}show();return;}
+   fetch('/blog/previous/'+(++pn)).then(function(x){if(!x.ok)throw 0;return x.text();}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html'),P=d.querySelectorAll('.blog-post'),last=all1[all1.length-1],more=d.querySelector('a[href*="/blog/previous/'+(pn+1)+'"]');if(!P.length)throw 0;
+    [].forEach.call(P,function(p){p=D.importNode(p,true);[].forEach.call(p.querySelectorAll('script,iframe'),function(q){q.remove();});last.parentNode.insertBefore(p,last.nextSibling);last=p;dt(p);rd(p);all1.push(p);});
+    if(more)next();else{l.style.display='none';show();}}).catch(show);}
+  next();})();
+}
 if(E.hasAttribute('data-nomap')){var mp=E.querySelector('.map');if(mp)mp.remove();}
 var here=demo?location.hash:path.split('/').pop();all('nav a',T).forEach(function(a){if(here&&a.getAttribute('href').split('/').pop()===here)a.setAttribute('aria-current','page');});
 var fl=D.createElement('div');fl.className='float';fl.setAttribute('role','region');fl.setAttribute('aria-label','Quick contact');fl.innerHTML=S.float.replace('@@BK@@',bookHref);
