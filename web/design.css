@@ -227,7 +227,7 @@ html.rbhd .rbh-cc-foot{display:none!important}
 #rbhn#rbhn#rbhn .own .dw h3{font-size:18px!important;margin:0!important}
 
 /* our block in the page-header area instead of the page body */
-html:has(#rbhn) #wsite-content:not(:has(#rbhn)),html:has(#rbhn) .banner-wrap:not(:has(#rbhn)),.banner-wrap .wsite-section-elements:has(#rbhn)>*:not(:has(#rbhn)){display:none!important}
+html:not(.rbhb):has(#rbhn) #wsite-content:not(:has(#rbhn)),html:has(#rbhn) .banner-wrap:not(:has(#rbhn)),.banner-wrap .wsite-section-elements:has(#rbhn)>*:not(:has(#rbhn)){display:none!important}
 .wsite-header-section:has(#rbhn),.wsite-header-section:has(#rbhn) .wsite-section-wrap,.banner-wrap:has(#rbhn),.banner-wrap .container:has(#rbhn),.banner-wrap .banner:has(#rbhn),.wsite-header-section .wsite-section-content:has(#rbhn),.wsite-header-elements:has(#rbhn){display:block!important;height:auto!important;min-height:0!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important;background:#fff!important;text-align:left!important;position:static!important;transform:none!important}
 @media(min-width:1000px){
 #rbhn#rbhn#rbhn .book:not(.own) .wid{max-height:760px;overflow:auto}}
@@ -369,6 +369,12 @@ html:has(#rbhn) #wsite-content:not(:has(#rbhn)),html:has(#rbhn) .banner-wrap:not
 @media (max-width:389px){#rbhn#rbhn#rbhn .own .mon button{font-size:13.5px;gap:0}#rbhn#rbhn#rbhn .own .mon button svg{width:14px;height:14px}#rbhn#rbhn#rbhn .own .days button small{white-space:nowrap;font-size:13px}}
 #rbhn#rbhn#rbhn .send .viawa,#rbhn#rbhn#rbhn .pb a.wap{background:#25d366!important;border:2px solid #25d366!important;color:#fff!important}
 #rbhn#rbhn#rbhn .send .viawa:hover,#rbhn#rbhn#rbhn .pb a.wap:hover{background:#1fbd5a!important;border-color:#1fbd5a!important}
+#rbhn#rbhn#rbhn .float .wt{display:none}
+@media (max-width:759px){#rbhn#rbhn#rbhn .float{grid-template-columns:repeat(2,minmax(0,1fr))}#rbhn#rbhn#rbhn .float .wai{display:none}#rbhn#rbhn#rbhn .float .wa{width:100%}#rbhn#rbhn#rbhn .float .wt{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;border-radius:12px;background:#25d366;color:#fff;font-size:14.5px;font-weight:600;white-space:nowrap}#rbhn#rbhn#rbhn .float .wt svg{flex:none}#rbhn#rbhn#rbhn .float .bookb{font-size:14.5px;aspect-ratio:auto;height:48px;min-height:48px;border-radius:12px;width:100%}#rbhn#rbhn#rbhn .float .bookb:after{content:none}}
+@media (max-width:379px){#rbhn#rbhn#rbhn .float .wt{font-size:14px;gap:4px}#rbhn#rbhn#rbhn .float .wt svg{width:18px;height:18px}#rbhn#rbhn#rbhn .float .bookb{font-size:14px}}
+@media (max-width:339px){#rbhn#rbhn#rbhn .float .wt{font-size:13px;gap:3px}#rbhn#rbhn#rbhn .float .wt svg{width:16px;height:16px}#rbhn#rbhn#rbhn .float .bookb{font-size:13px}#rbhn#rbhn#rbhn .float{padding-left:10px;padding-right:10px;gap:8px}}
+#rbhn#rbhn#rbhn .yt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;border:0;background:#0b2a5b;color:#fff;font-family:inherit;font-size:18px;font-weight:600;cursor:pointer;padding:16px;text-align:center}
+#rbhn#rbhn#rbhn .yt svg{width:64px;height:64px}#rbhn#rbhn#rbhn .yt small{font-size:14px;font-weight:400}#rbhn#rbhn#rbhn .yt:hover{background:#1c3b6e}#rbhn#rbhn#rbhn .yt:focus-visible{outline:3px solid #ffad1f;outline-offset:-6px}
 #rbhn#rbhn#rbhn .send .viawa svg{flex:none;width:20px;height:20px;margin-right:6px}
 @media (max-width:374px){#rbhn#rbhn#rbhn .tile{padding:16px 14px}#rbhn#rbhn#rbhn .tile h3{font-size:17px!important}#rbhn#rbhn#rbhn .tile span{font-size:15px!important}}
 html.rbhb #wsite-content,html.rbhb #wsite-content p,html.rbhb #wsite-content li,html.rbhb #wsite-content .paragraph{font-family:Poppins,Arial,sans-serif!important;font-size:17px!important;line-height:1.6!important;color:#16202c!important;text-align:left!important}
@@ -377,6 +383,32 @@ html.rbhb #wsite-content h1,html.rbhb #wsite-content h2.blog-title{font-size:cla
 html.rbhb #wsite-content h2{font-size:clamp(23px,2.4vw,28px)!important}
 html.rbhb #wsite-content img{border-radius:20px}
 html.rbhb .blog-sidebar h2,html.rbhb .blog-sidebar p,html.rbhb .blog-sidebar a{font-family:Poppins,Arial,sans-serif!important}html.rbhb .blog-sidebar h2{font-size:20px!important;color:#0b2a5b!important;font-weight:600!important}
+/* health advice (blog) */
+html.rbhb .content-wrap,html.rbhb .content-wrap .wsite-section-content{background:#fff!important;padding:0!important}
+html.rbhb .content-wrap .container{max-width:1200px!important;width:auto!important;padding:0 16px!important;margin:0 auto!important;box-sizing:border-box}
+html.rbhb #blogTable,html.rbhb #blogTable>tbody{display:block!important;width:100%!important;border:0!important}
+html.rbhb #blogTable>tbody>tr{display:grid!important;grid-template-columns:minmax(0,1fr);gap:16px}
+html.rbhb #blogTable>tbody>tr>td{display:block!important;width:auto!important;padding:0!important}html.rbhb #blogTable>tbody>tr>td:not(.blog-sidebar,.blog-body,:has(.blog-body,.blog-sidebar)){display:none!important}
+html.rbhb .blog-body{padding:0!important;margin:0!important;width:auto!important;float:none!important}
+html.rbhb .blog-post{border:2px solid #0b2a5b;border-radius:24px;padding:clamp(18px,2.6vw,32px)!important;margin:0!important;background:#fff;box-sizing:border-box}
+html.rbhb .blog-header{margin:0!important;padding:0!important}html.rbhb #wsite-content h2.blog-title{margin:0 0 8px!important;padding:0!important}html.rbhb .blog-title a{text-decoration:none!important}html.rbhb .blog-title a:hover{text-decoration:underline!important}
+html.rbhb #wsite-content .blog-date,html.rbhb #wsite-content .blog-comments,html.rbhb #wsite-content .blog-comments a{float:none!important;display:inline-block;margin:0 14px 0 0!important;font-size:15px!important;color:#4a5668!important}
+html.rbhb .blog-separator{height:0!important;border:0!important;margin:8px 0!important;overflow:hidden;background:none!important}
+html.rbhb .blog-content{max-width:74ch}html.rbhb .blog-content .wcustomhtml{overflow:visible!important}html.rbhb #wsite-content .blog-content h2,html.rbhb #wsite-content .blog-content h3{margin:26px 0 8px!important}html.rbhb #wsite-content .blog-content h2{font-size:clamp(21px,2.2vw,25px)!important}html.rbhb #wsite-content .blog-content h3{font-size:19px!important}
+html.rbhb #wsite-content .blog-content a{color:#1559a8!important;text-decoration:underline!important;text-underline-offset:3px}
+html.rbhb .blog-sidebar{border:2px solid #0b2a5b;border-radius:24px;background:#eaf4fd;padding:clamp(18px,2.6vw,24px)!important;margin:0!important;width:auto!important;float:none!important;box-sizing:border-box}
+html.rbhb .blog-sidebar h2{margin:18px 0 4px!important;padding:0!important}html.rbhb .blog-sidebar h2:first-of-type{margin-top:0!important}html.rbhb .blog-sidebar p,html.rbhb .blog-sidebar .paragraph{margin:0!important;padding:0!important;font-size:16px!important;line-height:1.5!important;color:#16202c!important}html.rbhb .blog-sidebar a{color:#0b2a5b!important;text-decoration:underline!important;display:inline-flex;align-items:center;min-height:32px;font-size:16px!important}html.rbhb .blog-sidebar h2,html.rbhb .blog-sidebar h2 *{font-family:Poppins,Arial,sans-serif!important;font-size:20px!important;font-weight:600!important;color:#0b2a5b!important}html.rbhb .blog-sidebar .column-blog,html.rbhb .blog-sidebar .paragraph *{font-family:Poppins,Arial,sans-serif!important}
+html.rbhb #blogTable>tbody>tr>td.blog-sidebar{padding:clamp(18px,2.6vw,24px)!important}html.rbhb #blogTable td.blog-sidebar *{font-family:Poppins,Arial,sans-serif!important;float:none!important}html.rbhb #blogTable td.blog-sidebar .column-blog,html.rbhb #blogTable td.blog-sidebar>*{margin-left:0!important;padding-left:0!important;width:auto!important;text-align:left!important}html.rbhb #blogTable td.blog-sidebar h2,html.rbhb #blogTable td.blog-sidebar h2 *{font-size:20px!important;letter-spacing:-.02em!important}html.rbhb #blogTable td.blog-sidebar :is(.paragraph,p,a){font-size:16px!important}
+html.rbhl #wsite-content{display:grid!important;grid-template-columns:minmax(0,1fr);gap:16px}html.rbhl #wsite-content>*:not(.blog-post){grid-column:1/-1;margin:0!important}
+html.rbhl .blog-post{display:flex;flex-direction:column}html.rbhl #wsite-content h2.blog-title{font-size:clamp(20px,2vw,23px)!important;line-height:1.25!important}html.rbhl .blog-separator,html.rbhl .blog-social,html.rbhl .blog-comments-bottom,html.rbhl .blog-comments{display:none!important}
+html.rbhl .blog-content{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:8px 0 0!important}html.rbhl .blog-content *{display:inline;margin:0!important}html.rbhl .blog-content :is(h1,h2,h3,ul,ol,table,img,iframe,div>p~*){display:none!important}
+html.rbhl #wsite-content .rbhread{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:auto!important;padding-top:10px;color:#1559a8!important;font:600 16px/1.3 Poppins,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.rbhh{padding-top:20px}.rbhh .in{border:2px solid #6eae3e;border-radius:24px;background:#eef7e8;padding:clamp(18px,2.6vw,32px)}#rbhn#rbhn#rbhn .rbhh h1{margin:0!important;font-size:clamp(32px,4vw,48px)!important;color:#0b2a5b}#rbhn#rbhn#rbhn .rbhh p{margin:8px 0 0!important}#rbhn#rbhn#rbhn .rbhh .back{display:inline-flex;align-items:center;min-height:44px;color:#1559a8;font-weight:600}
+html.rbhb .content-wrap{padding-top:16px!important}
+html.rbhb #wsite-content .blog-content,html.rbhb #wsite-content .blog-content *{text-align:left!important}html.rbhb:not(.rbhl) .blog-content :is(ul,ol){margin:8px 0 14px!important;padding:0 0 0 22px!important}html.rbhb:not(.rbhl) .blog-content li{margin:4px 0!important;padding:0!important}
+html.rbhb .blog-page-nav-previous a,html.rbhb .blog-page-nav-next a{color:#1559a8!important;font:600 16px/1.3 Poppins,Arial,sans-serif!important;display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:760px){html.rbhl #wsite-content{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){html.rbhb:not(.rbhl) #blogTable>tbody>tr{grid-template-columns:minmax(0,1fr) 270px;align-items:start}}
 /* old pieces still on a page are hidden while ours is there */
 #wsite-content .wsite-section-wrap:not(:has(#rbhn)):is(#wsite-content:has(#rbhn) *),#wsite-content .wsite-section-elements:has(#rbhn)>*:not(:has(#rbhn)){display:none!important}#wsite-content .wsite-section:has(#rbhn){background:#fff!important;padding:0!important;height:auto!important;min-height:0!important}#wsite-content .wsite-section-content:has(#rbhn){padding:0!important}
 .rbh-ph{height:68px}@media (min-width:1000px){.rbh-ph{height:136px}}
