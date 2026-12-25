@@ -8,7 +8,7 @@ function all(q,n){return [].slice.call((n||r).querySelectorAll(q));}
 /* the blog and any other Weebly-made page: wrap it with our menu and footer */
 if(frame){var hd=D.querySelector('.edison-header')||D.body.firstElementChild;r=D.createElement('div');r.id='rbhn';r.innerHTML='<div data-top></div>';hd.parentNode.insertBefore(r,hd);var ft=D.createElement('div');ft.id='rbhn';ft.innerHTML='<div data-end></div>';var fw=D.querySelector('.footer-wrap');fw?fw.parentNode.insertBefore(ft,fw):D.body.appendChild(ft);D.documentElement.classList.add('rbhb');}
 if(!r||!S)return;
-var demo=!!S.demo,path=location.pathname,chkm=/[?&]rbhcheck=1(&|$)/.test(location.search);/* rbhcheck=1: our own page checks see sample times and never touch the booking service */
+var demo=!!S.demo,path=location.pathname,chkm=/[?&]rbhcheck=1(&|$)/.test(location.search);try{if(chkm)sessionStorage.setItem('rbhcheck','1');else if(/[?&]rbhcheck=0(&|$)/.test(location.search))sessionStorage.removeItem('rbhcheck');else chkm=sessionStorage.getItem('rbhcheck')==='1';}catch(e){}/* rbhcheck=1: our own page checks see sample times and never touch the booking service */
 var BL=S.blog||'/blog',isB=path===BL||path===BL+'.html'||path.indexOf(BL+'/')===0,isP=isB&&path.indexOf(BL+'/')===0&&path.slice(BL.length+1).indexOf('/')<0; /* where this store's health advice lives */
 var T=r.querySelector('[data-top]'),E=(ft||r).querySelector('[data-end]');
 var bookHref=r.querySelector('#book')?'#book':S.book;
