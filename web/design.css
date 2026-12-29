@@ -441,3 +441,7 @@ html.rbhl .blog-post[hidden]{display:none!important}
 /* old pieces still on a page are hidden while ours is there */
 #wsite-content .wsite-section-wrap:not(:has(#rbhn)):is(#wsite-content:has(#rbhn) *),#wsite-content .wsite-section-elements:has(#rbhn)>*:not(:has(#rbhn)){display:none!important}#wsite-content .wsite-section:has(#rbhn){background:#fff!important;padding:0!important;height:auto!important;min-height:0!important}#wsite-content .wsite-section-content:has(#rbhn){padding:0!important}
 .rbh-ph{height:68px}@media (min-width:1000px){.rbh-ph{height:136px}}
+#rbhn#rbhn#rbhn .pickme{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:240px;border:2px dashed #1f6fd1;border-radius:16px;background:#fff;padding:26px 20px;margin-top:14px}
+#rbhn#rbhn#rbhn .pickme[hidden]{display:none}
+#rbhn#rbhn#rbhn .pickme p{margin:0!important;text-align:center!important;font-size:17px!important;line-height:1.5!important;max-width:24em}
+#rbhn#rbhn#rbhn .pickme .pm1{font-size:24px!important;font-weight:600;line-height:1.2!important;color:#0b2a5b!important}
