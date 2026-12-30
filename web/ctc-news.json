@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "items": [
+  {
+   "tag": "malaria",
+   "date": "23 December 2026",
+   "title": "Going somewhere with malaria this winter?",
+   "text": "Get advice before you go, even if time is short. If you have a fever within a year of coming home, get medical help the same day and say where you have been.",
+   "url": "https://travelhealthpro.org.uk/news/malaria-a-reminder-for-travellers-over-the-winter-holiday-season",
+   "page": "/malaria-tablets.html",
+   "label": "Malaria tablets"
+  },
+  {
+   "tag": "rabies",
+   "date": "2 December 2026",
+   "title": "Fake rabies vaccine found in India",
+   "text": "Had a rabies vaccine in India in 2026? Ask your GP or travel clinic whether you need more doses. Keep a photo of any vaccine you are given abroad.",
+   "url": "https://travelhealthpro.org.uk/news/falsified-rabies-vaccine-india",
+   "page": "/rabies.html",
+   "label": "Rabies vaccine"
+  },
+  {
+   "tag": "tummy",
+   "date": "26 November 2026",
+   "title": "Egypt: more cases of a serious tummy infection",
+   "text": "Take care with food and water, and try not to swallow pool water, above all young children. Get urgent help if you have bloody diarrhoea.",
+   "url": "https://travelhealthpro.org.uk/news/hus-and-stec-associated-with-travel-to-egypt",
+   "page": "/book-now.html",
+   "label": "Free travel consultation"
+  }
+ ]
+}
