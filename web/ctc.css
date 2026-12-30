@@ -67,3 +67,4 @@
 /* old site furniture that must not sit over the new design */
 #wlBanner,.wl-header-banner{display:none!important}
 html{--wl-h:0px!important}
+#rbhn#rbhn#rbhn details:not(.rf details){border:0;border-top:2px solid #c3cfdf;border-radius:0;background:none;box-shadow:none;margin:0;padding:4px 0}
