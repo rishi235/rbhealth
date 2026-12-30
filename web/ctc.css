@@ -68,3 +68,26 @@
 #wlBanner,.wl-header-banner{display:none!important}
 html{--wl-h:0px!important}
 #rbhn#rbhn#rbhn details:not(.rf details){border:0;border-top:2px solid #c3cfdf;border-radius:0;background:none;box-shadow:none;margin:0;padding:4px 0}
+
+/* menu bar 30 Dec 2026: same outlined bar as the clinic picker */
+@media(max-width:999px){#rbhn#rbhn#rbhn .phs{display:none}#rbhn#rbhn#rbhn .top .mk{width:40px;height:40px;flex:none}#rbhn#rbhn#rbhn .top .logo{display:flex;align-items:center;gap:10px}}
+@media(max-width:359px){#rbhn#rbhn#rbhn .top .mk{display:none}}
+@media(min-width:1000px){
+#rbhn#rbhn#rbhn .top{flex-wrap:wrap;padding:16px 16px 12px;row-gap:14px;column-gap:20px;min-height:0;max-width:1200px}
+#rbhn#rbhn#rbhn .top .logo{order:0;display:flex;align-items:center;gap:12px;flex:none}#rbhn#rbhn#rbhn .top .name{max-width:none;font-size:25px;font-weight:700;white-space:nowrap}#rbhn#rbhn#rbhn .top .mk{width:52px;height:52px;flex:none}
+#rbhn#rbhn#rbhn .phs{order:1;margin-left:auto;display:flex;gap:4px}
+#rbhn#rbhn#rbhn .phs a{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:3px 12px;border-radius:12px;text-decoration:none;color:#0b2a5b!important;line-height:1.3}#rbhn#rbhn#rbhn .phs b{font-size:14px;font-weight:500;color:#2b3a52}#rbhn#rbhn#rbhn .phs span{font-size:16px;font-weight:600;white-space:nowrap}
+#rbhn#rbhn#rbhn .phs a:hover{background:#eaf4fd}
+#rbhn#rbhn#rbhn .acts{order:2;margin-left:0}#rbhn#rbhn#rbhn .top .bk{height:52px;min-height:52px;padding:0 22px;border-radius:14px;background:#ffad1f;color:#0b2a5b!important;font-size:16px;font-weight:600;white-space:nowrap}#rbhn#rbhn#rbhn .top .bk:hover{background:#ffc04d}
+#rbhn#rbhn#rbhn #rbhn-nav,#rbhn#rbhn#rbhn #rbhn-nav.shut{order:3;flex:1 0 100%;margin:0;padding:5px;border:2px solid #0b2a5b;border-radius:18px;background:#fff;display:flex;flex-direction:row;justify-content:space-between;gap:4px}
+#rbhn#rbhn#rbhn #rbhn-nav>*{flex:1 1 auto}
+#rbhn#rbhn#rbhn #rbhn-nav .grp>button,#rbhn#rbhn#rbhn #rbhn-nav .one{width:100%;justify-content:center;min-height:48px;padding:8px 14px;border:0;border-radius:12px;font-size:17px;font-weight:600;gap:6px;background:none}
+#rbhn#rbhn#rbhn #rbhn-nav .grp>button:hover,#rbhn#rbhn#rbhn #rbhn-nav .one:hover,#rbhn#rbhn#rbhn #rbhn-nav .grp>button[aria-expanded=true]{background:#eaf4fd}
+#rbhn#rbhn#rbhn #rbhn-nav .one[aria-current],#rbhn#rbhn#rbhn #rbhn-nav .grp:has([aria-current])>button{background:#0b2a5b;color:#fff!important}
+#rbhn#rbhn#rbhn .sub{top:calc(100% + 13px);left:-7px;gap:6px;padding:10px;border-radius:18px}
+#rbhn#rbhn#rbhn #rbhn-nav .sub a{background:#eaf4fd;border-radius:12px;font-weight:500;padding:9px 16px}#rbhn#rbhn#rbhn #rbhn-nav .sub a:hover{background:#cfe6fa}#rbhn#rbhn#rbhn #rbhn-nav .sub a[aria-current]{background:#0b2a5b;color:#fff!important}
+#rbhn#rbhn#rbhn #rbhn-nav .grp>button:focus-visible,#rbhn#rbhn#rbhn #rbhn-nav a:focus-visible,#rbhn#rbhn#rbhn .phs a:focus-visible{outline:3px solid #1f6fd1;outline-offset:2px}
+}
+@media(min-width:1000px) and (max-width:1149px){#rbhn#rbhn#rbhn .top .name{font-size:21px}#rbhn#rbhn#rbhn .top{column-gap:10px}#rbhn#rbhn#rbhn .phs a{padding:3px 7px}#rbhn#rbhn#rbhn .phs span{font-size:15px}#rbhn#rbhn#rbhn .top .bk{padding:0 16px}#rbhn#rbhn#rbhn #rbhn-nav .grp>button,#rbhn#rbhn#rbhn #rbhn-nav .one{font-size:16px;padding:8px 8px}}
+@media(min-width:1000px){#rbhn#rbhn#rbhn #rbhn-nav .one{width:auto}}
+@media(min-width:1000px){#rbhn#rbhn#rbhn .sub.wide a:last-child:nth-child(odd){grid-column:1/-1}}
