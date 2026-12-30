@@ -64,3 +64,6 @@
 @media(min-width:760px){#rbhn#rbhn#rbhn .gds>.gd:last-child:nth-child(3n+1){grid-column:1/-1;min-height:0}}
 @media(min-width:1000px) and (max-width:1199px){#rbhn#rbhn#rbhn .sky1 .rt{width:44%;bottom:120px}}
 @media(max-width:479px){#rbhn#rbhn#rbhn .shopq:not(.pkwait) .tog button{font-size:14px;letter-spacing:-.01em;padding:0 2px}}
+/* old site furniture that must not sit over the new design */
+#wlBanner,.wl-header-banner{display:none!important}
+html{--wl-h:0px!important}
