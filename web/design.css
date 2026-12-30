@@ -441,7 +441,18 @@ html.rbhl .blog-post[hidden]{display:none!important}
 /* old pieces still on a page are hidden while ours is there */
 #wsite-content .wsite-section-wrap:not(:has(#rbhn)):is(#wsite-content:has(#rbhn) *),#wsite-content .wsite-section-elements:has(#rbhn)>*:not(:has(#rbhn)){display:none!important}#wsite-content .wsite-section:has(#rbhn){background:#fff!important;padding:0!important;height:auto!important;min-height:0!important}#wsite-content .wsite-section-content:has(#rbhn){padding:0!important}
 .rbh-ph{height:68px}@media (min-width:1000px){.rbh-ph{height:136px}}
-#rbhn#rbhn#rbhn .pickme{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:240px;border:2px dashed #1f6fd1;border-radius:16px;background:#fff;padding:26px 20px;margin-top:14px}
+#rbhn#rbhn#rbhn .pickme{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed #1f6fd1;border-radius:16px;background:#fff;padding:14px 20px 20px;margin-top:-14px;min-height:0;overflow:hidden}
 #rbhn#rbhn#rbhn .pickme[hidden]{display:none}
 #rbhn#rbhn#rbhn .pickme p{margin:0!important;text-align:center!important;font-size:17px!important;line-height:1.5!important;max-width:24em}
-#rbhn#rbhn#rbhn .pickme .pm1{font-size:24px!important;font-weight:600;line-height:1.2!important;color:#0b2a5b!important}
+#rbhn#rbhn#rbhn .pickme .pm1{font-size:26px!important;font-weight:700;line-height:1.2!important;color:#0b2a5b!important}
+#rbhn#rbhn#rbhn .pickme .gh{flex:1 1 0;min-height:112px;width:100%;margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:52px;gap:8px;overflow:hidden;opacity:.6;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+#rbhn#rbhn#rbhn .pickme .gh i{border-radius:10px;background:#e3eaf4}
+#rbhn#rbhn#rbhn .shopq.pkwait .tog{border:0;background:none;padding:0;gap:10px;overflow:visible}
+#rbhn#rbhn#rbhn .shopq.pkwait .tog button{background:#1f6fd1;color:#fff;border:0;border-radius:12px!important;min-height:60px;font-size:18px;font-weight:700}
+#rbhn#rbhn#rbhn .shopq.pkwait .tog button:hover{background:#0b2a5b}
+#rbhn#rbhn#rbhn .shopq.pkwait .tog button:focus-visible{outline:3px solid #ffad1f;outline-offset:2px}
+@media(max-width:479px){#rbhn#rbhn#rbhn .shopq.pkwait .tog{gap:8px}#rbhn#rbhn#rbhn .shopq.pkwait .tog button{font-size:15px!important;letter-spacing:-.01em;padding:0 2px;min-height:64px;line-height:1.2}#rbhn#rbhn#rbhn .pickme .gh{flex:none;height:112px;min-height:0;grid-auto-rows:52px}#rbhn#rbhn#rbhn .pickme .pm1{font-size:24px!important}}
+@media(max-width:379px){#rbhn#rbhn#rbhn .shopq.pkwait .tog button{font-size:14px!important}}
+@media(prefers-reduced-motion:no-preference){#rbhn#rbhn#rbhn .pickme.pkgo .pa1{animation:rbhup 1.1s ease-in-out 4}#rbhn#rbhn#rbhn .shopq.pkgo .tog button{animation:rbhglow 1.1s ease-in-out 4}}
+@keyframes rbhup{50%{transform:translateY(-9px)}}
+@keyframes rbhglow{50%{box-shadow:0 0 0 5px rgba(255,173,31,.75)}}
